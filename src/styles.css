@@ -80,7 +80,7 @@
   --color-accent-ink: var(--terra-ink);
   --color-disabled: var(--disabled);
   --shadow-paper: 0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent), 0 6px 18px -8px color-mix(in oklab, var(--ink) 35%, transparent);
-  --font-hand: "Caveat", "Patrick Hand", cursive;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
   --font-sans: "Nunito", system-ui, sans-serif;
 }
 

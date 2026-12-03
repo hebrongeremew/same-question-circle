@@ -255,7 +255,7 @@ export function SameQuestion() {
   const QuestionCard = ({ big, label = t("todaysQuestion"), qText = q }: { big?: boolean; label?: string; qText?: string }) => (
     <section aria-labelledby="q-title" className={cn(paper, "sq-rise mb-4 bg-butter p-5")}>
       <p className="mb-1 text-sm font-bold uppercase tracking-wide text-accent-ink">{label}</p>
-      <h1 id="q-title" className={cn("font-hand leading-tight text-ink", big ? "text-[2.1rem]" : "text-[1.8rem]")}>{qText}</h1>
+      <h1 id="q-title" className={cn("font-display leading-tight text-ink", big ? "text-[2.1rem]" : "text-[1.8rem]")}>{qText}</h1>
       <Squiggle />
     </section>
   );
@@ -366,7 +366,7 @@ export function SameQuestion() {
           <div className="grid gap-3">
             {(["a", "b"] as const).map((p) => (
               <button key={p} type="button" onClick={() => vote(p)} aria-pressed={voted === p}
-                className={cn(paper, "relative min-h-24 p-5 text-start font-hand text-[2rem]", p === "a" ? "bg-butter" : "bg-sky")}>
+                className={cn(paper, "relative min-h-24 p-5 text-start font-display text-[2rem]", p === "a" ? "bg-butter" : "bg-sky")}>
                 {pickLabel(p)}{voted === p && <HandCircle />}
               </button>
             ))}
@@ -444,7 +444,7 @@ export function SameQuestion() {
     content = (
       <>
         <BackBtn />
-        <h1 className="mb-3 font-hand text-[2rem] leading-tight"><span className="rounded-xl bg-paper/95 px-2">{t("messageTo", { name: replyTo.who })}</span></h1>
+        <h1 className="mb-3 font-display text-[2rem] leading-tight"><span className="rounded-xl bg-paper/95 px-2">{t("messageTo", { name: replyTo.who })}</span></h1>
         <AnswerCard a={replyTo} t={t} lang={lang} isPublic={replyTo.id.startsWith("p") || ["y3", "y4", "y8", "y9", "y10"].includes(replyTo.id)}
           vote={isVote && replyTo.hours !== undefined} hideTx={hideTx} delay={0} pickLabel={pickLabel} />
         {sent ? (
@@ -478,7 +478,7 @@ export function SameQuestion() {
             return (
               <li key={d.q} className={cn(paper, "sq-rise p-4", !live && "bg-paper/90")} style={{ animationDelay: `${i * 0.06}s` }}>
                 <p className="text-sm text-ink-soft">{d.days === 1 ? t("yesterday") : t("dayAgo", { n: d.days })}</p>
-                <p className={cn("my-1 font-hand text-[1.6rem] leading-tight", !live && "text-ink-soft")}>{t(d.q)}</p>
+                <p className={cn("my-1 font-display text-[1.6rem] leading-tight", !live && "text-ink-soft")}>{t(d.q)}</p>
                 {live ? (
                   <button type="button" className="sq-link" onClick={() => { setTab("friends"); nav("pastday"); }}>{t("disappearIn")}</button>
                 ) : <p className="text-ink-soft">{t("expired")}</p>}
@@ -521,8 +521,8 @@ export function SameQuestion() {
 
       <div className="mx-auto flex min-h-screen w-full max-w-[390px] flex-col px-4 pb-6 pt-3">
         <header className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl bg-paper/95 px-3 py-1.5 shadow-paper">
-          <p className="flex min-w-0 items-center gap-2 font-hand text-[1.7rem] leading-none">
-            <span aria-hidden className="size-3 shrink-0 rounded-full bg-accent-terra" /><span className="min-w-0 text-[1.45rem] leading-tight">Same Question</span>
+          <p className="flex min-w-0 items-center gap-2 font-display text-[1.7rem] leading-none">
+            <span aria-hidden className="size-3 shrink-0 rounded-full bg-accent-terra" /><span className="min-w-0 text-[1.125rem] leading-tight">Same Question</span>
           </p>
           <div className="flex items-center gap-1">
             <label className="relative flex min-h-12 items-center rounded-xl px-1 focus-within:outline-3 focus-within:outline-ink">
@@ -579,7 +579,7 @@ export function SameQuestion() {
       <Sheet open={settingsOpen} onOpenChange={setSettingsOpen}>
         <SheetContent side="bottom" className="mx-auto max-w-[390px] rounded-t-3xl bg-paper text-ink" dir={rtl ? "rtl" : "ltr"}>
           <SheetHeader>
-            <SheetTitle className="font-hand text-[1.8rem] text-ink">{t("settings")}</SheetTitle>
+            <SheetTitle className="font-display text-[1.8rem] text-ink">{t("settings")}</SheetTitle>
             <SheetDescription className="sr-only">{t("textSize")}</SheetDescription>
           </SheetHeader>
           <div className="grid gap-5 px-4 pb-6">
