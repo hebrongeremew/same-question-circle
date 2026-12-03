@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The whole app is one route (`/`) driven by local React state in `src/components/sq/`; screens are a flow, not URLs. Why: the brief is a mocked, backend-free prototype with a demo menu.
+- All UI strings live in `src/components/sq/i18n.ts` per language; Arabic flips `dir` on `<html>`. Why: every string must be translatable and RTL-safe (use start/end utilities, not left/right).
+- Text size scales the root font-size, so sizes use rem. Why: Small/Medium/Large must scale all text.
